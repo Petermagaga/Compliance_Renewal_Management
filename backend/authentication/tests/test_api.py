@@ -15,7 +15,7 @@ class LoginAPITests(APITestCase):
 
         response = self.client.post(
 
-            reverse("login"),
+            reverse("token_obtain_pair"),
 
             {
                 "email": user.email,
@@ -30,6 +30,5 @@ class LoginAPITests(APITestCase):
             200,
         )
 
-        self.assertTrue(
-            response.data["success"]
-        )
+        self.assertIn("access", response.data)
+        self.assertIn("refresh", response.data)

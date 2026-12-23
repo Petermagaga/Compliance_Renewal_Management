@@ -1,6 +1,6 @@
 from .permission_matrix import PERMISSION_MATRIX
-from permissions import Permission
-from authorization.tenant_service import (
+from .permissions import Permission
+from .tenant_service import (
     TenantService
 )
 

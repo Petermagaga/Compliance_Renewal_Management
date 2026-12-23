@@ -32,7 +32,7 @@ class AuthenticationService:
                 "Account is inactive."
             )
         refresh=RefreshToken.for_user(user)
-        user.last_login=timezone()
+        user.last_login=timezone.now()
 
         user.save(update_fields=["last_login"])
 

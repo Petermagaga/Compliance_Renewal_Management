@@ -78,3 +78,11 @@ class User(AbstractBaseUser, PermissionsMixin):
     @property
     def normalized_phone(self):
         return normalize_phone(self.phone)
+
+    def clean(self):
+        super().clean()
+
+        if self.role != UserRole.SUPER_ADMIN and not self.company:
+            raise ValidationError({
+                "company": "A company is required for this user role."
+            })
